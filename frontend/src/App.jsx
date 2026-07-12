@@ -10,7 +10,7 @@ import {
   Loader2
 } from 'lucide-react';
 
-const BACKEND_URL = 'http://127.0.0.1:5000';
+const BACKEND_URL = `${window.location.protocol}//${window.location.hostname}:5000`;
 
 function App() {
   const [username, setUsername] = useState(localStorage.getItem('chat_username') || '');

@@ -112,8 +112,8 @@ io.on('connection', (socket) => {
 // Initialize database first, then start server
 async function startServer() {
   await initDb();
-  httpServer.listen(PORT, () => {
-    console.log(`Chat server is running on http://localhost:${PORT}`);
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`Chat server is running on http://0.0.0.0:${PORT}`);
   });
 }
 
