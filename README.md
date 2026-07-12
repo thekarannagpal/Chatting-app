@@ -93,6 +93,34 @@ PORT=5000
 
 ---
 
+## Deployment to Cloud (Vercel & Render)
+
+### Backend Deployment (on Render)
+Since Socket.io requires a persistent WebSocket connection (which Vercel's serverless functions do not support), the backend is configured for hosting on platforms like **Render.com**:
+1. Sign in to [Render.com](https://render.com/) and click **New** -> **Web Service**.
+2. Connect your GitHub repository: `thekarannagpal/Chatting-app`.
+3. Configure the web service:
+   - **Root Directory**: `backend`
+   - **Runtime**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+4. Click **Create Web Service**.
+5. Copy your live backend web URL once active (e.g., `https://chat-backend.onrender.com`).
+
+### Frontend Deployment (on Vercel)
+The React client can be deployed directly to **Vercel**:
+1. Sign in to [Vercel.com](https://vercel.com/) and click **Add New** -> **Project**.
+2. Import your GitHub repository: `thekarannagpal/Chatting-app`.
+3. Modify the deployment settings:
+   - Set **Root Directory** to `frontend`.
+   - Vercel automatically configures the Vite framework presets.
+   - Under **Environment Variables**, add:
+     - **Key**: `VITE_BACKEND_URL`
+     - **Value**: *[Your Live Render Backend URL]* (e.g., `https://chat-backend.onrender.com`)
+4. Click **Deploy**.
+
+---
+
 ## Design Decisions
 
 1. **SQLite Database with Automatic JSON Fallback**: 
